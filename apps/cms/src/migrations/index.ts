@@ -5,6 +5,7 @@ import * as migration_20261125_225329_local_business_jsonld from './20261125_225
 import * as migration_20261126_220429_localization from './20261126_220429_localization';
 import * as migration_20261126_222423_tenant_locales from './20261126_222423_tenant_locales';
 import * as migration_20261126_224700_rename_tenant_enabled_locales from './20261126_224700_rename_tenant_enabled_locales';
+import * as migration_20261129_225200_add_en_locale from './20261129_225200_add_en_locale';
 
 export const migrations = [
   {
@@ -41,5 +42,10 @@ export const migrations = [
     up: migration_20261126_224700_rename_tenant_enabled_locales.up,
     down: migration_20261126_224700_rename_tenant_enabled_locales.down,
     name: '20261126_224700_rename_tenant_enabled_locales',
+  },
+  {
+    up: migration_20261129_225200_add_en_locale.up,
+    down: migration_20261129_225200_add_en_locale.down,
+    name: '20261129_225200_add_en_locale',
   },
 ];

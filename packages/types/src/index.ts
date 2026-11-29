@@ -7,23 +7,25 @@ export const OPTIONAL_TENANT_COLLECTION_SLUGS = ['events'] as const
 
 export type OptionalTenantCollectionSlug = (typeof OPTIONAL_TENANT_COLLECTION_SLUGS)[number]
 
-export type CmsLocale = 'fr' | 'de'
+export type CmsLocale = 'fr' | 'de' | 'en'
 
-export const CMS_LOCALES: readonly CmsLocale[] = ['fr', 'de'] as const
+export const CMS_LOCALES: readonly CmsLocale[] = ['fr', 'de', 'en'] as const
 export const DEFAULT_CMS_LOCALE: CmsLocale = 'fr'
 
 export const CMS_LOCALE_OPTIONS = [
   { label: 'Français', value: 'fr' },
   { label: 'Deutsch', value: 'de' },
+  { label: 'English', value: 'en' },
 ] as const satisfies ReadonlyArray<{ label: string; value: CmsLocale }>
 
 export const CMS_LOCALE_LABELS: Record<CmsLocale, string> = {
   fr: 'FR',
   de: 'DE',
+  en: 'EN',
 }
 
 export function isCmsLocale(value: unknown): value is CmsLocale {
-  return value === 'fr' || value === 'de'
+  return value === 'fr' || value === 'de' || value === 'en'
 }
 
 export interface Tenant {

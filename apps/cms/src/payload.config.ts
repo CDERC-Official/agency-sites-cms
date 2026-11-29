@@ -88,6 +88,7 @@ export default buildConfig({
     locales: [
       { code: 'fr', label: 'Français' },
       { code: 'de', label: 'Deutsch' },
+      { code: 'en', label: 'English' },
     ],
     defaultLocale: 'fr',
     fallback: true,

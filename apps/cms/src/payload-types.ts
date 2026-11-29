@@ -118,10 +118,10 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'de') | ('fr' | 'de')[];
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('fr' | 'de' | 'en') | ('fr' | 'de' | 'en')[];
   globals: {};
   globalsSelect: {};
-  locale: 'fr' | 'de';
+  locale: 'fr' | 'de' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -251,11 +251,11 @@ export interface Tenant {
   /**
    * Locales available for this tenant. Must be a subset of the platform catalog.
    */
-  enabledLocales: ('fr' | 'de')[];
+  enabledLocales: ('fr' | 'de' | 'en')[];
   /**
    * Fallback locale for this tenant. Must be one of the enabled locales.
    */
-  defaultLocale: 'fr' | 'de';
+  defaultLocale: 'fr' | 'de' | 'en';
   /**
    * Show the language switcher on the frontend. Only appears when two or more locales are enabled.
    */
