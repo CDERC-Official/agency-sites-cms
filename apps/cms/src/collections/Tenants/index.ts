@@ -125,8 +125,9 @@ export const Tenants: CollectionConfig = {
       defaultValue: false,
       admin: {
         description:
-          'Show the language switcher on the frontend. Only appears when two or more locales are enabled.',
+          'Deprecated: the frontend shows the language switcher automatically when 2 locales are enabled.',
         position: 'sidebar',
+        hidden: true,
       },
     },
   ],

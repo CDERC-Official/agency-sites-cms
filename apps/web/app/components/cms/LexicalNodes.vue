@@ -17,6 +17,7 @@ const IS_SUPERSCRIPT = 1 << 6
 
 const config = useRuntimeConfig()
 const mediaBase = computed(() => String(config.public.payloadUrl || ''))
+const { localePath } = useLocale()
 
 function textClasses(format: number): string {
   return [
@@ -29,6 +30,14 @@ function textClasses(format: number): string {
     .join(' ')
 }
 
+function withLocale(href: string | null): string | null {
+  if (!href) return null
+  if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) {
+    return href
+  }
+  return localePath(href)
+}
+
 function linkHref(node: LexicalNode): string | null {
   const fields = (node.fields || {}) as Record<string, unknown>
   const doc = fields.doc as
@@ -36,14 +45,16 @@ function linkHref(node: LexicalNode): string | null {
     | undefined
 
   if (doc && typeof doc.value === 'object' && doc.value?.slug) {
-    return doc.relationTo === 'posts' ? `/posts/${doc.value.slug}` : `/${doc.value.slug}`
+    return withLocale(
+      doc.relationTo === 'posts' ? `/posts/${doc.value.slug}` : `/${doc.value.slug}`,
+    )
   }
 
-  return (
+  return withLocale(
     getCmsHref({
       type: 'custom',
       url: (fields.url as string) || node.url || null,
-    }) || null
+    }),
   )
 }
 

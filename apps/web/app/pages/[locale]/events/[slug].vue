@@ -6,7 +6,7 @@ const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 const { tenant } = useTenant()
 const { getEventBySlug } = usePayload()
-const { locale } = useLocale()
+const { locale, localePath } = useLocale()
 
 if (!tenantHasCollection(tenant.value, 'events')) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found' })
@@ -83,7 +83,7 @@ useCmsSeoMeta(() =>
 <template>
   <UContainer v-if="event" class="flex min-h-screen flex-col gap-8 py-20">
     <div class="flex flex-col gap-4">
-      <UButton to="/events" variant="link" color="primary" size="sm">
+      <UButton :to="localePath('/events')" variant="link" color="primary" size="sm">
         ← Events
       </UButton>
       <h1 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">

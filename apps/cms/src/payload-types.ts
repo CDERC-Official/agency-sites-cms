@@ -257,7 +257,7 @@ export interface Tenant {
    */
   defaultLocale: 'fr' | 'de' | 'en';
   /**
-   * Show the language switcher on the frontend. Only appears when two or more locales are enabled.
+   * Deprecated: the frontend shows the language switcher automatically when 2 locales are enabled.
    */
   showLanguageSwitcher?: boolean | null;
   updatedAt: string;

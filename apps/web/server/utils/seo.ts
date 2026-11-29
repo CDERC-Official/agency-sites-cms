@@ -1,7 +1,12 @@
 import type { H3Event } from 'h3'
-import type { Tenant } from '@liskof-digital/types'
-import { DEFAULT_CMS_LOCALE, tenantHasCollection } from '@liskof-digital/types'
+import type { CmsLocale, Tenant } from '@liskof-digital/types'
+import {
+  DEFAULT_CMS_LOCALE,
+  isCmsLocale,
+  tenantHasCollection,
+} from '@liskof-digital/types'
 import { findCollection, mergeWhere } from '../../app/utils/payload'
+import { withLocalePrefix } from '../../app/utils/localePath'
 
 export type SitemapEntry = {
   loc: string
@@ -28,15 +33,23 @@ export function requireTenant(event: H3Event): Tenant {
   return tenant
 }
 
+function tenantLocales(tenant: Tenant): CmsLocale[] {
+  const enabled = tenant.enabledLocales?.filter(isCmsLocale) ?? []
+  if (enabled.length > 0) return enabled
+  return [DEFAULT_CMS_LOCALE]
+}
+
 async function fetchPublishedSlugs(
   collection: string,
   tenantId: number,
+  locale: CmsLocale,
 ): Promise<SitemapDoc[]> {
   const result = await findCollection<SitemapDoc>(collection, {
     depth: 0,
     limit: 1000,
     pagination: false,
-    locale: DEFAULT_CMS_LOCALE,
+    locale,
+    fallbackLocale: DEFAULT_CMS_LOCALE,
     select: {
       slug: true,
       updatedAt: true,
@@ -68,42 +81,50 @@ export async function buildTenantSitemapEntries(
   origin: string,
 ): Promise<SitemapEntry[]> {
   const dateFallback = new Date().toISOString()
-  const entries: SitemapEntry[] = [
-    { loc: toAbsoluteUrl(origin, '/'), lastmod: dateFallback },
-    { loc: toAbsoluteUrl(origin, '/posts'), lastmod: dateFallback },
-  ]
+  const locales = tenantLocales(tenant)
+  const entries: SitemapEntry[] = []
 
-  const [pages, posts] = await Promise.all([
-    fetchPublishedSlugs('pages', tenant.id),
-    fetchPublishedSlugs('posts', tenant.id),
-  ])
+  for (const locale of locales) {
+    entries.push(
+      { loc: toAbsoluteUrl(origin, withLocalePrefix('/', locale)), lastmod: dateFallback },
+      { loc: toAbsoluteUrl(origin, withLocalePrefix('/posts', locale)), lastmod: dateFallback },
+    )
 
-  for (const page of pages) {
-    if (!page.slug) continue
-    entries.push({
-      loc: toAbsoluteUrl(origin, `/${page.slug}`),
-      lastmod: page.updatedAt || dateFallback,
-    })
-  }
+    const [pages, posts] = await Promise.all([
+      fetchPublishedSlugs('pages', tenant.id, locale),
+      fetchPublishedSlugs('posts', tenant.id, locale),
+    ])
 
-  for (const post of posts) {
-    if (!post.slug) continue
-    entries.push({
-      loc: toAbsoluteUrl(origin, `/posts/${post.slug}`),
-      lastmod: post.updatedAt || dateFallback,
-    })
-  }
-
-  if (tenantHasCollection(tenant, 'events')) {
-    entries.push({ loc: toAbsoluteUrl(origin, '/events'), lastmod: dateFallback })
-
-    const events = await fetchPublishedSlugs('events', tenant.id)
-    for (const eventDoc of events) {
-      if (!eventDoc.slug) continue
+    for (const page of pages) {
+      if (!page.slug) continue
       entries.push({
-        loc: toAbsoluteUrl(origin, `/events/${eventDoc.slug}`),
-        lastmod: eventDoc.updatedAt || dateFallback,
+        loc: toAbsoluteUrl(origin, withLocalePrefix(`/${page.slug}`, locale)),
+        lastmod: page.updatedAt || dateFallback,
       })
+    }
+
+    for (const post of posts) {
+      if (!post.slug) continue
+      entries.push({
+        loc: toAbsoluteUrl(origin, withLocalePrefix(`/posts/${post.slug}`, locale)),
+        lastmod: post.updatedAt || dateFallback,
+      })
+    }
+
+    if (tenantHasCollection(tenant, 'events')) {
+      entries.push({
+        loc: toAbsoluteUrl(origin, withLocalePrefix('/events', locale)),
+        lastmod: dateFallback,
+      })
+
+      const events = await fetchPublishedSlugs('events', tenant.id, locale)
+      for (const eventDoc of events) {
+        if (!eventDoc.slug) continue
+        entries.push({
+          loc: toAbsoluteUrl(origin, withLocalePrefix(`/events/${eventDoc.slug}`, locale)),
+          lastmod: eventDoc.updatedAt || dateFallback,
+        })
+      }
     }
   }
 

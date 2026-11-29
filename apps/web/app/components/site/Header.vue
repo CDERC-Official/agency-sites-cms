@@ -7,13 +7,22 @@ defineProps<{
   siteSettings?: CmsSiteSettings | null
 }>()
 
-const { locale, locales, localeLabels, setLocale, showLanguageSwitcher } = useLocale()
+const { localePath } = useLocale()
+
+function navHref(link: Parameters<typeof getCmsHref>[0]) {
+  const href = getCmsHref(link)
+  if (!href) return undefined
+  if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) {
+    return href
+  }
+  return localePath(href)
+}
 </script>
 
 <template>
   <header class="border-b border-default/60 bg-default/80 backdrop-blur">
     <UContainer class="flex items-center justify-between gap-6 py-5">
-      <NuxtLink to="/" class="flex min-w-0 items-center gap-3 text-highlighted">
+      <NuxtLink :to="localePath('/')" class="flex min-w-0 items-center gap-3 text-highlighted">
         <CmsMedia
           v-if="siteSettings?.logo && typeof siteSettings.logo === 'object'"
           :resource="siteSettings.logo"
@@ -31,7 +40,7 @@ const { locale, locales, localeLabels, setLocale, showLanguageSwitcher } = useLo
           <UButton
             v-for="(item, index) in header.navItems"
             :key="item.id || index"
-            :to="getCmsHref(item.link) || undefined"
+            :to="navHref(item.link)"
             :target="item.link.newTab ? '_blank' : undefined"
             :rel="item.link.newTab ? 'noopener noreferrer' : undefined"
             :external="Boolean(item.link.newTab)"
@@ -43,24 +52,7 @@ const { locale, locales, localeLabels, setLocale, showLanguageSwitcher } = useLo
           </UButton>
         </nav>
 
-        <div
-          v-if="showLanguageSwitcher"
-          class="flex items-center gap-1 border-l border-default/60 pl-2 sm:pl-3"
-          role="group"
-          aria-label="Language"
-        >
-          <UButton
-            v-for="code in locales"
-            :key="code"
-            :variant="locale === code ? 'soft' : 'ghost'"
-            :color="locale === code ? 'primary' : 'neutral'"
-            size="xs"
-            :aria-pressed="locale === code"
-            @click="setLocale(code)"
-          >
-            {{ localeLabels[code] }}
-          </UButton>
-        </div>
+        <SiteLocaleSwitcher />
       </div>
     </UContainer>
   </header>
