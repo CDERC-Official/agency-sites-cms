@@ -1,7 +1,12 @@
 <script setup lang="ts">
 const { getPosts } = usePayload()
+const { locale, localePath } = useLocale()
 
-const { data, error, pending } = await useAsyncData('posts-list', () => getPosts())
+const { data, error, pending } = await useAsyncData(
+  () => `posts-list-${locale.value}`,
+  () => getPosts(),
+  { watch: [locale] },
+)
 
 useSeoMeta({
   title: 'Posts',
@@ -12,7 +17,7 @@ useSeoMeta({
 <template>
   <UContainer class="flex min-h-screen flex-col gap-10 py-20">
     <div class="flex flex-col gap-4">
-      <UButton to="/" variant="link" color="primary" size="sm">
+      <UButton :to="localePath('/')" variant="link" color="primary" size="sm">
         ← Home
       </UButton>
       <h1 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Posts</h1>
@@ -31,7 +36,7 @@ useSeoMeta({
     <ul v-else class="flex flex-col gap-6">
       <li v-for="post in data.docs" :key="post.id" class="flex flex-col gap-1">
         <UButton
-          :to="`/posts/${post.slug}`"
+          :to="localePath(`/posts/${post.slug}`)"
           variant="link"
           color="primary"
           class="justify-start text-xl font-medium"

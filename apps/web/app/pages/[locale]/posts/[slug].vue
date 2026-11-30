@@ -2,11 +2,12 @@
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 const { getPostBySlug } = usePayload()
+const { locale, localePath } = useLocale()
 
 const { data: post } = await useAsyncData(
-  () => `post-${slug.value}`,
+  () => `post-${locale.value}-${slug.value}`,
   () => getPostBySlug(slug.value),
-  { watch: [slug] },
+  { watch: [slug, locale] },
 )
 
 if (!post.value) {
@@ -23,7 +24,7 @@ useCmsSeoMeta(() =>
 <template>
   <UContainer v-if="post" class="flex min-h-screen flex-col gap-8 py-20">
     <div class="flex flex-col gap-4">
-      <UButton to="/posts" variant="link" color="primary" size="sm">
+      <UButton :to="localePath('/posts')" variant="link" color="primary" size="sm">
         ← Posts
       </UButton>
       <h1 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">{{ post.title }}</h1>

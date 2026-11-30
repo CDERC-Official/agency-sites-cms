@@ -4,12 +4,17 @@ import { expandEventOccurrences } from '@liskof-digital/utils'
 
 const { tenant } = useTenant()
 const { getEvents } = usePayload()
+const { locale, localePath } = useLocale()
 
 if (!tenantHasCollection(tenant.value, 'events')) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found' })
 }
 
-const { data, error, pending } = await useAsyncData('events-list', () => getEvents())
+const { data, error, pending } = await useAsyncData(
+  () => `events-list-${locale.value}`,
+  () => getEvents(),
+  { watch: [locale] },
+)
 
 const occurrences = computed(() => {
   const docs = data.value?.docs ?? []
@@ -39,7 +44,7 @@ useSeoMeta({
 <template>
   <UContainer class="flex min-h-screen flex-col gap-10 py-20">
     <div class="flex flex-col gap-4">
-      <UButton to="/" variant="link" color="primary" size="sm">
+      <UButton :to="localePath('/')" variant="link" color="primary" size="sm">
         ← Home
       </UButton>
       <h1 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Events</h1>
@@ -62,7 +67,7 @@ useSeoMeta({
         class="flex flex-col gap-1"
       >
         <UButton
-          :to="`/events/${occurrence.event.slug}`"
+          :to="localePath(`/events/${occurrence.event.slug}`)"
           variant="link"
           color="primary"
           class="justify-start text-xl font-medium"

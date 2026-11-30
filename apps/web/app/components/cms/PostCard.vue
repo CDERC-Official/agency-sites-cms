@@ -8,7 +8,8 @@ const props = defineProps<{
   showCategories?: boolean
 }>()
 
-const href = computed(() => `/posts/${props.post.slug}`)
+const { localePath } = useLocale()
+const href = computed(() => localePath(`/posts/${props.post.slug}`))
 const image = computed(() =>
   props.post.meta?.image && typeof props.post.meta.image === 'object'
     ? props.post.meta.image

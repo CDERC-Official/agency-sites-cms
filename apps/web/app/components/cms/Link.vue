@@ -15,7 +15,16 @@ const props = withDefaults(
   },
 )
 
-const href = computed(() => getCmsHref(props.link))
+const { localePath } = useLocale()
+
+const href = computed(() => {
+  const raw = getCmsHref(props.link)
+  if (!raw) return null
+  if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('mailto:')) {
+    return raw
+  }
+  return localePath(raw)
+})
 const appearance = computed(() => props.link?.appearance || 'default')
 const label = computed(() => props.link?.label || '')
 const newTab = computed(() => Boolean(props.link?.newTab))

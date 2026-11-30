@@ -8,6 +8,7 @@ import type {
   CmsSiteSettings,
   PayloadQuery,
 } from '@liskof-digital/types'
+import { DEFAULT_CMS_LOCALE } from '@liskof-digital/types'
 import { findBySlug, findCollection, mergeWhere } from '~/utils/payload'
 
 const listSelect = {
@@ -51,18 +52,58 @@ const pageDetailSelect = {
 
 export function usePayload() {
   const { tenantId } = useTenant()
+  const { locale, fallbackLocale } = useLocale()
 
   function scopedQuery(query: PayloadQuery = {}): PayloadQuery {
-    if (!tenantId.value) return query
+    const activeLocale = locale.value || DEFAULT_CMS_LOCALE
+    const activeFallback = fallbackLocale.value || DEFAULT_CMS_LOCALE
+
+    const withLocale: PayloadQuery = {
+      locale: activeLocale,
+      // Always request tenant default as field-level fallback so untranslated
+      // fields still render instead of coming back empty.
+      fallbackLocale: activeFallback,
+      ...query,
+    }
+
+    if (!tenantId.value) return withLocale
 
     return {
-      ...query,
-      where: mergeWhere(query.where, {
+      ...withLocale,
+      where: mergeWhere(withLocale.where, {
         tenant: {
           equals: tenantId.value,
         },
       }),
     }
+  }
+
+  /**
+   * Localized slugs are queried per-locale. If the active locale has no row yet,
+   * retry against the tenant default locale so the page still resolves (fallback
+   * content) instead of 404ing.
+   */
+  async function findBySlugWithFallback<T>(
+    collection: string,
+    slug: string,
+    query: PayloadQuery = {},
+  ): Promise<T | null> {
+    const primary = await findBySlug<T>(collection, slug, scopedQuery(query))
+    if (primary) return primary
+
+    const activeLocale = locale.value || DEFAULT_CMS_LOCALE
+    const activeFallback = fallbackLocale.value || DEFAULT_CMS_LOCALE
+    if (activeLocale === activeFallback) return null
+
+    return findBySlug<T>(
+      collection,
+      slug,
+      scopedQuery({
+        ...query,
+        locale: activeFallback,
+        fallbackLocale: false,
+      }),
+    )
   }
 
   function getPages(query: PayloadQuery = {}) {
@@ -103,32 +144,24 @@ export function usePayload() {
   }
 
   function getPageBySlug(slug: string, query: PayloadQuery = {}) {
-    return findBySlug<CmsPage>(
-      'pages',
-      slug,
-      scopedQuery({
-        depth: 2,
-        select: pageDetailSelect,
-        ...query,
-      }),
-    )
+    return findBySlugWithFallback<CmsPage>('pages', slug, {
+      depth: 2,
+      select: pageDetailSelect,
+      ...query,
+    })
   }
 
   function getPostBySlug(slug: string, query: PayloadQuery = {}) {
-    return findBySlug<CmsPost>(
-      'posts',
-      slug,
-      scopedQuery({
-        depth: 2,
-        select: {
-          ...listSelect,
-          content: true,
-          categories: true,
-          heroImage: true,
-        },
-        ...query,
-      }),
-    )
+    return findBySlugWithFallback<CmsPost>('posts', slug, {
+      depth: 2,
+      select: {
+        ...listSelect,
+        content: true,
+        categories: true,
+        heroImage: true,
+      },
+      ...query,
+    })
   }
 
   function getEvents(query: PayloadQuery = {}) {
@@ -143,19 +176,15 @@ export function usePayload() {
   }
 
   function getEventBySlug(slug: string, query: PayloadQuery = {}) {
-    return findBySlug<CmsEvent>(
-      'events',
-      slug,
-      scopedQuery({
-        depth: 2,
-        select: {
-          ...eventListSelect,
-          content: true,
-          heroImage: true,
-        },
-        ...query,
-      }),
-    )
+    return findBySlugWithFallback<CmsEvent>('events', slug, {
+      depth: 2,
+      select: {
+        ...eventListSelect,
+        content: true,
+        heroImage: true,
+      },
+      ...query,
+    })
   }
 
   async function getTenantGlobal<T>(
