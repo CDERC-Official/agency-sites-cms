@@ -3,7 +3,7 @@ export interface SiteConfig {
   description: string
 }
 
-export const OPTIONAL_TENANT_COLLECTION_SLUGS = ['events'] as const
+export const OPTIONAL_TENANT_COLLECTION_SLUGS = ['events', 'team'] as const
 
 export type OptionalTenantCollectionSlug = (typeof OPTIONAL_TENANT_COLLECTION_SLUGS)[number]
 
@@ -110,8 +110,8 @@ export interface CmsLink {
   newTab?: boolean | null
   reference?:
     | {
-        relationTo: 'pages' | 'posts'
-        value: number | { id?: number; slug?: string | null; title?: string }
+        relationTo: 'pages' | 'posts' | 'events' | 'team'
+        value: number | { id?: number; slug?: string | null; title?: string; name?: string }
       }
     | null
   url?: string | null
@@ -165,6 +165,18 @@ export interface CmsEventOccurrence {
   event: CmsEvent
   occurrenceStart: Date
   occurrenceEnd: Date | null
+}
+
+export interface CmsTeam {
+  id: number
+  name: string
+  slug: string
+  role?: string | null
+  photo?: number | CmsMedia | null
+  bio?: LexicalRichText | null
+  publishedAt?: string | null
+  meta?: CmsMeta | null
+  _status?: ('draft' | 'published') | null
 }
 
 export interface CmsFormFieldOption {
@@ -255,10 +267,16 @@ export interface ArchiveBlock {
   blockName?: string | null
   introContent?: LexicalRichText | null
   populateBy?: ('collection' | 'selection') | null
-  relationTo?: 'posts' | null
+  relationTo?: 'posts' | 'events' | 'team' | null
   categories?: (number | CmsCategory)[] | null
   limit?: number | null
-  selectedDocs?: { relationTo: 'posts'; value: number | CmsPost }[] | null
+  selectedDocs?:
+    | (
+        | { relationTo: 'posts'; value: number | CmsPost }
+        | { relationTo: 'events'; value: number | CmsEvent }
+        | { relationTo: 'team'; value: number | CmsTeam }
+      )[]
+    | null
 }
 
 export interface FormBlock {
@@ -270,12 +288,42 @@ export interface FormBlock {
   introContent?: LexicalRichText | null
 }
 
+export interface FeatureGridBlock {
+  blockType: 'featureGrid'
+  id?: string | null
+  blockName?: string | null
+  columns?: ('2' | '3' | '4') | null
+  features?:
+    | {
+        icon?: number | CmsMedia | null
+        title: string
+        description?: string | null
+        id?: string | null
+      }[]
+    | null
+}
+
+export interface GalleryBlock {
+  blockType: 'gallery'
+  id?: string | null
+  blockName?: string | null
+  enableLightbox?: boolean | null
+  items?:
+    | {
+        media: number | CmsMedia
+        id?: string | null
+      }[]
+    | null
+}
+
 export type PageLayoutBlock =
   | CallToActionBlock
   | ContentBlock
   | MediaBlock
   | ArchiveBlock
   | FormBlock
+  | FeatureGridBlock
+  | GalleryBlock
 
 export interface CmsPageHero {
   type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact'
@@ -303,6 +351,7 @@ export interface CmsNavItem {
 export interface CmsHeader {
   id: number
   navItems?: CmsNavItem[] | null
+  cta?: CmsLink | null
 }
 
 export interface CmsFooter {
@@ -328,6 +377,14 @@ export type CmsDayOfWeek =
   | 'Saturday'
   | 'Sunday'
 
+export interface CmsContactLocation {
+  label: string
+  address?: string | null
+  phones?: { number: string; id?: string | null }[] | null
+  email?: string | null
+  id?: string | null
+}
+
 export interface CmsSiteSettings {
   id: number
   businessName: string
@@ -339,6 +396,14 @@ export interface CmsSiteSettings {
     phone?: string | null
     address?: string | null
     website?: string | null
+    locations?: CmsContactLocation[] | null
+  } | null
+  design?: {
+    brandColor?: string | null
+    accentColor?: string | null
+    secondaryColor?: string | null
+    headingFont?: string | null
+    bodyFont?: string | null
   } | null
   localBusiness?: {
     schemaType?: CmsLocalBusinessSchemaType | null

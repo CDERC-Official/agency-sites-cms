@@ -6,6 +6,7 @@ import * as migration_20261126_220429_localization from './20261126_220429_local
 import * as migration_20261126_222423_tenant_locales from './20261126_222423_tenant_locales';
 import * as migration_20261126_224700_rename_tenant_enabled_locales from './20261126_224700_rename_tenant_enabled_locales';
 import * as migration_20261129_225200_add_en_locale from './20261129_225200_add_en_locale';
+import * as migration_20261130_233616_team_blocks_chrome from './20261130_233616_team_blocks_chrome';
 
 export const migrations = [
   {
@@ -48,4 +49,9 @@ export const migrations = [
     down: migration_20261129_225200_add_en_locale.down,
     name: '20261129_225200_add_en_locale',
   },
-];
+  {
+    up: migration_20261130_233616_team_blocks_chrome.up,
+    down: migration_20261130_233616_team_blocks_chrome.down,
+    name: '20261130_233616_team_blocks_chrome',
+  },
+]

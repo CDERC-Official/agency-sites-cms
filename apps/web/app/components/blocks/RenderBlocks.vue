@@ -3,7 +3,9 @@ import type { PageLayoutBlock } from '@liskof-digital/types'
 import BlocksArchive from './Archive.vue'
 import BlocksCallToAction from './CallToAction.vue'
 import BlocksContent from './Content.vue'
+import BlocksFeatureGrid from './FeatureGrid.vue'
 import BlocksForm from './Form.vue'
+import BlocksGallery from './Gallery.vue'
 import BlocksMedia from './Media.vue'
 
 defineProps<{
@@ -14,7 +16,9 @@ const blockComponents = {
   archive: BlocksArchive,
   content: BlocksContent,
   cta: BlocksCallToAction,
+  featureGrid: BlocksFeatureGrid,
   formBlock: BlocksForm,
+  gallery: BlocksGallery,
   mediaBlock: BlocksMedia,
 } as const
 

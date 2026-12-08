@@ -1,5 +1,6 @@
 export const OPTIONAL_TENANT_COLLECTIONS = [
   { label: 'Events', value: 'events' },
+  { label: 'Team', value: 'team' },
 ] as const
 
 export type OptionalTenantCollectionSlug =

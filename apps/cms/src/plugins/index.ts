@@ -98,6 +98,7 @@ export const plugins: Plugin[] = [
       pages: {},
       posts: {},
       events: {},
+      team: {},
       media: {},
       categories: {},
       'site-settings': { isGlobal: true },

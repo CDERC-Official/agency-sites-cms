@@ -9,6 +9,7 @@ import { Events } from './collections/Events'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
+import { Team } from './collections/Team'
 import { Tenants } from './collections/Tenants'
 import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
@@ -102,6 +103,7 @@ export default buildConfig({
     Pages,
     Posts,
     Events,
+    Team,
     Media,
     Categories,
     Users,

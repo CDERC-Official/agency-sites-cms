@@ -98,6 +98,59 @@ export const SiteSettings: CollectionConfig = {
                     placeholder: 'https://example.com',
                   },
                 },
+                {
+                  name: 'locations',
+                  type: 'array',
+                  label: 'Locations',
+                  labels: {
+                    singular: 'Location',
+                    plural: 'Locations',
+                  },
+                  admin: {
+                    description:
+                      'Optional multi-site addresses (e.g. country offices). Shown in the footer when present.',
+                    initCollapsed: true,
+                  },
+                  fields: [
+                    {
+                      name: 'label',
+                      type: 'text',
+                      required: true,
+                      localized: true,
+                      label: 'Label',
+                      admin: {
+                        placeholder: 'Austria',
+                      },
+                    },
+                    {
+                      name: 'address',
+                      type: 'textarea',
+                      label: 'Address',
+                    },
+                    {
+                      name: 'phones',
+                      type: 'array',
+                      label: 'Phones',
+                      labels: {
+                        singular: 'Phone',
+                        plural: 'Phones',
+                      },
+                      fields: [
+                        {
+                          name: 'number',
+                          type: 'text',
+                          required: true,
+                          label: 'Number',
+                        },
+                      ],
+                    },
+                    {
+                      name: 'email',
+                      type: 'email',
+                      label: 'Email',
+                    },
+                  ],
+                },
               ],
             },
           ],
@@ -121,7 +174,7 @@ export const SiteSettings: CollectionConfig = {
                       admin: {
                         description: 'Primary brand / ink color.',
                         placeholder: '#172033',
-                        width: '50%',
+                        width: '33%',
                       },
                       validate: hexColorValidate,
                     },
@@ -133,7 +186,18 @@ export const SiteSettings: CollectionConfig = {
                       admin: {
                         description: 'Used for CTAs and highlights.',
                         placeholder: '#c2410c',
-                        width: '50%',
+                        width: '33%',
+                      },
+                      validate: hexColorValidate,
+                    },
+                    {
+                      name: 'secondaryColor',
+                      type: 'text',
+                      label: 'Secondary color',
+                      admin: {
+                        description: 'Optional secondary brand color.',
+                        placeholder: '#28B8DC',
+                        width: '33%',
                       },
                       validate: hexColorValidate,
                     },

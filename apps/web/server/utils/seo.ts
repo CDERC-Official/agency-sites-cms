@@ -126,6 +126,22 @@ export async function buildTenantSitemapEntries(
         })
       }
     }
+
+    if (tenantHasCollection(tenant, 'team')) {
+      entries.push({
+        loc: toAbsoluteUrl(origin, withLocalePrefix('/team', locale)),
+        lastmod: dateFallback,
+      })
+
+      const team = await fetchPublishedSlugs('team', tenant.id, locale)
+      for (const member of team) {
+        if (!member.slug) continue
+        entries.push({
+          loc: toAbsoluteUrl(origin, withLocalePrefix(`/team/${member.slug}`, locale)),
+          lastmod: member.updatedAt || dateFallback,
+        })
+      }
+    }
   }
 
   return entries

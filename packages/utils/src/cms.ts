@@ -1,5 +1,5 @@
 export type CmsLinkReference = {
-  relationTo?: 'pages' | 'posts' | null
+  relationTo?: 'pages' | 'posts' | 'events' | 'team' | null
   value?:
     | {
         slug?: string | null
@@ -15,6 +15,16 @@ export type CmsLinkFields = {
   reference?: CmsLinkReference
 }
 
+const collectionHrefPrefix: Record<
+  NonNullable<CmsLinkReference['relationTo']>,
+  string
+> = {
+  pages: '',
+  posts: '/posts',
+  events: '/events',
+  team: '/team',
+}
+
 /** Resolve a Payload CMS link field to a frontend href. */
 export function getCmsHref(link?: CmsLinkFields | null): string | null {
   if (!link) return null
@@ -23,7 +33,9 @@ export function getCmsHref(link?: CmsLinkFields | null): string | null {
     const value = link.reference.value
     if (typeof value === 'object' && value?.slug) {
       const slug = value.slug
-      return link.reference.relationTo === 'posts' ? `/posts/${slug}` : `/${slug}`
+      const relationTo = link.reference.relationTo || 'pages'
+      const prefix = collectionHrefPrefix[relationTo] ?? ''
+      return relationTo === 'pages' ? `/${slug}` : `${prefix}/${slug}`
     }
     return null
   }
