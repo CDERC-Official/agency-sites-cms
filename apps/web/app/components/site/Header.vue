@@ -52,6 +52,18 @@ function navHref(link: Parameters<typeof getCmsHref>[0]) {
           </UButton>
         </nav>
 
+        <UButton
+          v-if="header?.cta?.label"
+          :to="navHref(header.cta)"
+          :target="header.cta.newTab ? '_blank' : undefined"
+          :rel="header.cta.newTab ? 'noopener noreferrer' : undefined"
+          :external="Boolean(header.cta.newTab)"
+          color="primary"
+          size="sm"
+        >
+          {{ header.cta.label }}
+        </UButton>
+
         <SiteLocaleSwitcher />
       </div>
     </UContainer>

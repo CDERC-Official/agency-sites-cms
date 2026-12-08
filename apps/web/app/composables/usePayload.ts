@@ -2,6 +2,7 @@ import type {
   CmsPage,
   CmsPost,
   CmsEvent,
+  CmsTeam,
   CmsCategory,
   CmsHeader,
   CmsFooter,
@@ -34,6 +35,17 @@ const eventListSelect = {
   until: true,
   count: true,
   location: true,
+  publishedAt: true,
+  meta: true,
+  _status: true,
+} as const
+
+const teamListSelect = {
+  id: true,
+  name: true,
+  slug: true,
+  role: true,
+  photo: true,
   publishedAt: true,
   meta: true,
   _status: true,
@@ -187,6 +199,28 @@ export function usePayload() {
     })
   }
 
+  function getTeam(query: PayloadQuery = {}) {
+    return findCollection<CmsTeam>(
+      'team',
+      scopedQuery({
+        sort: 'name',
+        select: teamListSelect,
+        ...query,
+      }),
+    )
+  }
+
+  function getTeamBySlug(slug: string, query: PayloadQuery = {}) {
+    return findBySlugWithFallback<CmsTeam>('team', slug, {
+      depth: 2,
+      select: {
+        ...teamListSelect,
+        bio: true,
+      },
+      ...query,
+    })
+  }
+
   async function getTenantGlobal<T>(
     collection: string,
     query: PayloadQuery = {},
@@ -228,10 +262,12 @@ export function usePayload() {
     getPages,
     getPosts,
     getEvents,
+    getTeam,
     getCategories,
     getPageBySlug,
     getPostBySlug,
     getEventBySlug,
+    getTeamBySlug,
     getHeader,
     getFooter,
     getSiteSettings,
