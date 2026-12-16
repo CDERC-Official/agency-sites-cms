@@ -4,6 +4,7 @@ import BlocksArchive from './Archive.vue'
 import BlocksCallToAction from './CallToAction.vue'
 import BlocksContent from './Content.vue'
 import BlocksFeatureGrid from './FeatureGrid.vue'
+import BlocksFeed from './Feed.vue'
 import BlocksForm from './Form.vue'
 import BlocksGallery from './Gallery.vue'
 import BlocksMedia from './Media.vue'
@@ -17,6 +18,7 @@ const blockComponents = {
   content: BlocksContent,
   cta: BlocksCallToAction,
   featureGrid: BlocksFeatureGrid,
+  feed: BlocksFeed,
   formBlock: BlocksForm,
   gallery: BlocksGallery,
   mediaBlock: BlocksMedia,

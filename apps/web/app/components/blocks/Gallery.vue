@@ -40,13 +40,14 @@ function showNext() {
   <section :id="id ? `block-${id}` : undefined">
     <UContainer>
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        <button
+        <component
+          :is="enableLightbox ? 'button' : 'div'"
           v-for="(image, index) in images"
           :key="image.id || index"
-          type="button"
+          :type="enableLightbox ? 'button' : undefined"
           class="group relative aspect-square overflow-hidden bg-muted text-left"
           :class="enableLightbox ? 'cursor-zoom-in' : 'cursor-default'"
-          :aria-label="image.alt || `Gallery image ${index + 1}`"
+          :aria-label="enableLightbox ? image.alt || `Gallery image ${index + 1}` : undefined"
           @click="openLightbox(index)"
         >
           <CmsMedia
@@ -54,7 +55,7 @@ function showNext() {
             class="h-full w-full"
             img-class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
-        </button>
+        </component>
       </div>
     </UContainer>
 

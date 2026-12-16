@@ -54,7 +54,7 @@ export const Events: CollectionConfig<'events'> = {
     },
   },
   admin: {
-    defaultColumns: ['title', 'startDate', 'slug', 'updatedAt'],
+    defaultColumns: ['title', 'featured', 'startDate', 'slug', 'updatedAt'],
     livePreview: {
       url: ({ data, req }) =>
         generatePreviewPath({
@@ -255,6 +255,16 @@ export const Events: CollectionConfig<'events'> = {
           ],
         },
       ],
+    },
+    {
+      name: 'featured',
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Include this in feeds set to Featured.',
+      },
     },
     {
       name: 'publishedAt',

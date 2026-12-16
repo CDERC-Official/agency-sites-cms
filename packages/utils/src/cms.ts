@@ -37,12 +37,27 @@ export function getCmsHref(link?: CmsLinkFields | null): string | null {
       const slug = value.slug
       const relationTo = link.reference.relationTo || 'pages'
       const prefix = collectionHrefPrefix[relationTo] ?? ''
-      return relationTo === 'pages' ? `/${slug}` : `${prefix}/${slug}`
+      if (relationTo === 'pages') {
+        // Canonical home lives at locale root, not /home.
+        return slug === 'home' ? '/' : `/${slug}`
+      }
+      return `${prefix}/${slug}`
     }
     return null
   }
 
   return link.url ?? null
+}
+
+/** True when an href should not receive a locale path prefix. */
+export function isExternalHref(href: string): boolean {
+  return (
+    href.startsWith('http://') ||
+    href.startsWith('https://') ||
+    href.startsWith('mailto:') ||
+    href.startsWith('tel:') ||
+    href.startsWith('#')
+  )
 }
 
 export type CmsMediaLike = {

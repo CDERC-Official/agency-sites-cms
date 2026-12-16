@@ -2,10 +2,11 @@
   /* Brand */
   --color-brand-accent: #c2410c;
   --color-brand-ink: #172033;
+  --color-brand-secondary: #28b8dc;
   --color-brand-muted: #586174;
   --color-brand-paper: #f8f7f4;
   --color-brand-surface: #ffffff;
-  --color-brand-line: color-mix(in oklab, #172033 12%, transparent);
+  --color-brand-line: color-mix(in oklab, var(--color-brand-ink) 12%, transparent);
 
   /* Semantic UI */
   --color-background: var(--color-brand-paper);
@@ -50,10 +51,11 @@
   color-scheme: light;
   --brand-accent: #c2410c;
   --brand-ink: #172033;
+  --brand-secondary: #28b8dc;
   --brand-muted: #586174;
   --brand-paper: #f8f7f4;
   --brand-surface: #ffffff;
-  --brand-line: color-mix(in oklab, #172033 12%, transparent);
+  --brand-line: color-mix(in oklab, var(--brand-ink) 12%, transparent);
   --radius: 0.8rem;
 }
 

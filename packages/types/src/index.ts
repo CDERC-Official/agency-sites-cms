@@ -134,6 +134,7 @@ export interface CmsPost {
   categories?: (number | CmsCategory)[] | null
   content?: LexicalRichText | null
   heroImage?: number | CmsMedia | null
+  featured?: boolean | null
   _status?: ('draft' | 'published') | null
 }
 
@@ -158,6 +159,7 @@ export interface CmsEvent {
   meta?: CmsMeta | null
   content?: LexicalRichText | null
   heroImage?: number | CmsMedia | null
+  featured?: boolean | null
   _status?: ('draft' | 'published') | null
 }
 
@@ -316,6 +318,20 @@ export interface GalleryBlock {
     | null
 }
 
+export interface FeedBlock {
+  blockType: 'feed'
+  id?: string | null
+  blockName?: string | null
+  layout?: ('list' | 'grid') | null
+  headline?: string | null
+  description?: string | null
+  image?: number | CmsMedia | null
+  link?: CmsLink | null
+  source?: ('posts' | 'events') | null
+  selection?: ('latest' | 'featured') | null
+  limit?: number | null
+}
+
 export type PageLayoutBlock =
   | CallToActionBlock
   | ContentBlock
@@ -324,6 +340,7 @@ export type PageLayoutBlock =
   | FormBlock
   | FeatureGridBlock
   | GalleryBlock
+  | FeedBlock
 
 export interface CmsPageHero {
   type: 'none' | 'highImpact' | 'mediumImpact' | 'lowImpact'

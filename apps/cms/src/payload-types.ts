@@ -217,7 +217,14 @@ export interface Page {
     media?: (number | null) | Media;
   };
   layout: (
-    CallToActionBlock | ContentBlock | MediaBlock | ArchiveBlock | FormBlock | FeatureGridBlock | GalleryBlock
+    | CallToActionBlock
+    | ContentBlock
+    | MediaBlock
+    | ArchiveBlock
+    | FormBlock
+    | FeatureGridBlock
+    | GalleryBlock
+    | FeedBlock
   )[];
   meta?: {
     title?: string | null;
@@ -309,6 +316,10 @@ export interface Post {
     image?: (number | null) | Media;
     description?: string | null;
   };
+  /**
+   * Include this in feeds set to Featured.
+   */
+  featured?: boolean | null;
   publishedAt?: string | null;
   authors?: (number | User)[] | null;
   populatedAuthors?:
@@ -553,6 +564,10 @@ export interface Event {
     image?: (number | null) | Media;
     description?: string | null;
   };
+  /**
+   * Include this in feeds set to Featured.
+   */
+  featured?: boolean | null;
   publishedAt?: string | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
@@ -1008,6 +1023,55 @@ export interface GalleryBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'gallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeedBlock".
+ */
+export interface FeedBlock {
+  layout?: ('list' | 'grid') | null;
+  headline?: string | null;
+  description?: string | null;
+  image?: (number | null) | Media;
+  link?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: number | Page;
+        } | null)
+      | ({
+          relationTo: 'posts';
+          value: number | Post;
+        } | null)
+      | ({
+          relationTo: 'events';
+          value: number | Event;
+        } | null)
+      | ({
+          relationTo: 'team';
+          value: number | Team;
+        } | null);
+    url?: string | null;
+    label?: string | null;
+    /**
+     * Choose how the link should be rendered.
+     */
+    appearance?: ('default' | 'outline') | null;
+  };
+  source?: ('posts' | 'events') | null;
+  /**
+   * Latest uses the newest items. Featured uses items marked featured.
+   */
+  selection?: ('latest' | 'featured') | null;
+  /**
+   * How many items to show (1–9).
+   */
+  limit?: number | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'feed';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1570,6 +1634,7 @@ export interface PagesSelect<T extends boolean = true> {
         formBlock?: T | FormBlockSelect<T>;
         featureGrid?: T | FeatureGridBlockSelect<T>;
         gallery?: T | GalleryBlockSelect<T>;
+        feed?: T | FeedBlockSelect<T>;
       };
   meta?:
     | T
@@ -1703,6 +1768,31 @@ export interface GalleryBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FeedBlock_select".
+ */
+export interface FeedBlockSelect<T extends boolean = true> {
+  layout?: T;
+  headline?: T;
+  description?: T;
+  image?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        url?: T;
+        label?: T;
+        appearance?: T;
+      };
+  source?: T;
+  selection?: T;
+  limit?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
@@ -1719,6 +1809,7 @@ export interface PostsSelect<T extends boolean = true> {
         image?: T;
         description?: T;
       };
+  featured?: T;
   publishedAt?: T;
   authors?: T;
   populatedAuthors?:
@@ -1759,6 +1850,7 @@ export interface EventsSelect<T extends boolean = true> {
         image?: T;
         description?: T;
       };
+  featured?: T;
   publishedAt?: T;
   generateSlug?: T;
   slug?: T;
