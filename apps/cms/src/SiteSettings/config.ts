@@ -1,4 +1,9 @@
 import type { CollectionConfig } from 'payload'
+import {
+  CURATED_FONT_OPTIONS,
+  DEFAULT_BODY_FONT,
+  DEFAULT_HEADING_FONT,
+} from '@liskof-digital/design-system'
 
 import { anyone } from '@/access/anyone'
 import { superAdminOrTenantAdminAccess } from '@/access/superAdminOrTenantAdmin'
@@ -169,10 +174,11 @@ export const SiteSettings: CollectionConfig = {
                     {
                       name: 'brandColor',
                       type: 'text',
-                      label: 'Brand color',
+                      label: 'Primary color',
                       defaultValue: '#172033',
                       admin: {
-                        description: 'Primary brand / ink color.',
+                        description:
+                          'Primary brand / ink color. Injected as --color-brand-ink on the frontend.',
                         placeholder: '#172033',
                         width: '33%',
                       },
@@ -184,7 +190,7 @@ export const SiteSettings: CollectionConfig = {
                       label: 'Accent color',
                       defaultValue: '#c2410c',
                       admin: {
-                        description: 'Used for CTAs and highlights.',
+                        description: 'CTAs, links, and highlights (--color-brand-accent).',
                         placeholder: '#c2410c',
                         width: '33%',
                       },
@@ -194,9 +200,10 @@ export const SiteSettings: CollectionConfig = {
                       name: 'secondaryColor',
                       type: 'text',
                       label: 'Secondary color',
+                      defaultValue: '#28b8dc',
                       admin: {
-                        description: 'Optional secondary brand color.',
-                        placeholder: '#28B8DC',
+                        description: 'Secondary brand color (--color-brand-secondary).',
+                        placeholder: '#28b8dc',
                         width: '33%',
                       },
                       validate: hexColorValidate,
@@ -208,23 +215,23 @@ export const SiteSettings: CollectionConfig = {
                   fields: [
                     {
                       name: 'headingFont',
-                      type: 'text',
+                      type: 'select',
                       label: 'Heading font',
-                      defaultValue: 'Syne',
+                      defaultValue: DEFAULT_HEADING_FONT,
+                      options: CURATED_FONT_OPTIONS,
                       admin: {
-                        description: 'Display / heading font family name.',
-                        placeholder: 'Syne',
+                        description: 'Display / heading font from the curated list.',
                         width: '50%',
                       },
                     },
                     {
                       name: 'bodyFont',
-                      type: 'text',
+                      type: 'select',
                       label: 'Body font',
-                      defaultValue: 'Source Sans 3',
+                      defaultValue: DEFAULT_BODY_FONT,
+                      options: CURATED_FONT_OPTIONS,
                       admin: {
-                        description: 'Body / UI font family name.',
-                        placeholder: 'Source Sans 3',
+                        description: 'Body / UI font from the curated list.',
                         width: '50%',
                       },
                     },
