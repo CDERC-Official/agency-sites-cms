@@ -190,7 +190,14 @@ After the CMS is up, open [http://localhost:3000/admin](http://localhost:3000/ad
 
 ## Multi-tenant local testing
 
-Nuxt resolves the tenant from the request hostname (port stripped). The seed creates a demo tenant with `domain: demo.localhost`.
+Nuxt resolves the tenant from the request hostname (port stripped). The seed creates two tenants for branding checks:
+
+| Domain | Branding |
+| ------ | -------- |
+| `demo.localhost` | Primary `#172033`, accent `#c2410c`, fonts Syne / Source Sans 3 |
+| `acme.localhost` | Primary `#0f3d2e`, accent `#d97706`, fonts Fraunces / DM Sans |
+
+Both tenants share the same page/block seed shape so theme differences come only from Site Settings tokens (CSS variables), not forked components.
 
 1. Run migrations if you have not since this feature landed:
 
@@ -198,9 +205,12 @@ Nuxt resolves the tenant from the request hostname (port stripped). The seed cre
    pnpm --filter @liskof-digital/cms payload migrate
    ```
 
-2. Seed from the admin UI (or seed route) so the demo tenant exists.
+2. Seed from the admin UI (or seed route) so the demo and acme tenants exist.
 
-3. Open the site at **[http://demo.localhost:3001](http://demo.localhost:3001)** — not plain `localhost:3001`.
+3. Open the sites at:
+
+   - **[http://demo.localhost:3001](http://demo.localhost:3001)**
+   - **[http://acme.localhost:3001](http://acme.localhost:3001)**
 
    - `*.localhost` resolves to loopback on modern OS/browsers; no `/etc/hosts` edit is required.
    - Host `demo.localhost:3001` matches tenant domain `demo.localhost`.
@@ -208,7 +218,7 @@ Nuxt resolves the tenant from the request hostname (port stripped). The seed cre
 
 4. Keep the CMS admin at [http://localhost:3000/admin](http://localhost:3000/admin).
 
-CORS allows `http://demo.localhost:3001` so client-side Payload requests from that origin work.
+CORS allows tenant origins in development (`*` by default) so client-side Payload requests work.
 
 ---
 
