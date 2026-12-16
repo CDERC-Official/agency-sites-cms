@@ -19,7 +19,8 @@ export default defineNuxtConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss()],
+    // @tailwindcss/vite ships Vite 8 plugin types; Nuxt still types plugins as Vite 7.
+    plugins: [tailwindcss() as any],
   },
   modules: ['@nuxt/ui'],
   colorMode: {

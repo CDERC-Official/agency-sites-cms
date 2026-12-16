@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { CmsLink } from '@liskof-digital/types'
-import { getCmsHref } from '@liskof-digital/utils'
+import { getCmsHref, isExternalHref } from '@liskof-digital/utils'
 import { computed } from 'vue'
 
 const props = withDefaults(
@@ -20,9 +20,7 @@ const { localePath } = useLocale()
 const href = computed(() => {
   const raw = getCmsHref(props.link)
   if (!raw) return null
-  if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('mailto:')) {
-    return raw
-  }
+  if (isExternalHref(raw)) return raw
   return localePath(raw)
 })
 const appearance = computed(() => props.link?.appearance || 'default')

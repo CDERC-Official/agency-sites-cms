@@ -18,7 +18,7 @@ import { SiteSettings } from './SiteSettings/config'
 import { plugins } from './plugins'
 import { r2Storage } from './plugins/r2Storage'
 import { defaultLexical } from '@/fields/defaultLexical'
-import { getServerSideURL } from './utilities/getURL'
+import { getCorsOrigins } from './utilities/getCorsOrigins'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -112,12 +112,7 @@ export default buildConfig({
     Header,
     Footer,
   ],
-  //cors: [getServerSideURL()].filter(Boolean),
-  cors: [
-    'http://localhost:3000',
-    'http://localhost:3001',
-    'http://demo.localhost:3001',
-  ],
+  cors: getCorsOrigins(),
   plugins: [...plugins, r2Storage()],
   secret: process.env.PAYLOAD_SECRET || '',
   sharp,

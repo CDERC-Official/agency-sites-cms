@@ -129,11 +129,13 @@ export async function findBySlug<T>(
 export async function findGlobal<T>(slug: string, query: PayloadQuery = {}): Promise<T> {
   const { baseUrl, apiToken } = getPayloadConfig()
 
-  return $fetch<T>(`${baseUrl}/api/globals/${slug}`, {
+  const result = await $fetch<T>(`${baseUrl}/api/globals/${slug}`, {
     headers: buildHeaders(apiToken),
     query: toSearchParams({
       depth: 1,
       ...query,
     }),
   })
+
+  return result as T
 }

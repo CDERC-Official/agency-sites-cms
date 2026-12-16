@@ -6,6 +6,7 @@ import { Archive } from '../../blocks/ArchiveBlock/config'
 import { CallToAction } from '../../blocks/CallToAction/config'
 import { Content } from '../../blocks/Content/config'
 import { FeatureGrid } from '../../blocks/FeatureGrid/config'
+import { Feed } from '../../blocks/Feed/config'
 import { FormBlock } from '../../blocks/Form/config'
 import { Gallery } from '../../blocks/Gallery/config'
 import { MediaBlock } from '../../blocks/MediaBlock/config'
@@ -76,7 +77,7 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, FeatureGrid, Gallery],
+              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock, FeatureGrid, Gallery, Feed],
               required: true,
               admin: {
                 initCollapsed: true,

@@ -35,6 +35,6 @@ useCmsSeoMeta(() =>
     <p v-if="post.meta?.description" class="max-w-2xl text-lg leading-8 text-muted">
       {{ post.meta.description }}
     </p>
-    <p class="text-sm text-muted">Slug: {{ post.slug }}</p>
+    <CmsRichText v-if="post.content" :data="post.content" class="max-w-3xl" />
   </UContainer>
 </template>

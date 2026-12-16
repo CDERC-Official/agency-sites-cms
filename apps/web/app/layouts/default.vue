@@ -8,6 +8,7 @@ useHead({
   },
 })
 
+useDesignTokens(() => data.value?.siteSettings)
 useLocalBusinessJsonLd(() => data.value?.siteSettings)
 </script>
 

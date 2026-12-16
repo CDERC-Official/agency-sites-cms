@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { LexicalNode } from '@liskof-digital/types'
-import { getCmsHref, getMediaUrl } from '@liskof-digital/utils'
+import { getCmsHref, getMediaUrl, isExternalHref } from '@liskof-digital/utils'
 import { computed } from 'vue'
 
 const props = defineProps<{
@@ -32,9 +32,7 @@ function textClasses(format: number): string {
 
 function withLocale(href: string | null): string | null {
   if (!href) return null
-  if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) {
-    return href
-  }
+  if (isExternalHref(href)) return href
   return localePath(href)
 }
 
@@ -45,9 +43,13 @@ function linkHref(node: LexicalNode): string | null {
     | undefined
 
   if (doc && typeof doc.value === 'object' && doc.value?.slug) {
-    return withLocale(
-      doc.relationTo === 'posts' ? `/posts/${doc.value.slug}` : `/${doc.value.slug}`,
-    )
+    const pageHref =
+      doc.relationTo === 'posts'
+        ? `/posts/${doc.value.slug}`
+        : doc.value.slug === 'home'
+          ? '/'
+          : `/${doc.value.slug}`
+    return withLocale(pageHref)
   }
 
   return withLocale(

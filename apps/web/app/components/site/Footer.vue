@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { CmsFooter, CmsSiteSettings } from '@liskof-digital/types'
-import { getCmsHref } from '@liskof-digital/utils'
+import { getCmsHref, isExternalHref } from '@liskof-digital/utils'
 
 defineProps<{
   footer?: CmsFooter | null
@@ -12,9 +12,7 @@ const { localePath } = useLocale()
 function navHref(link: Parameters<typeof getCmsHref>[0]) {
   const href = getCmsHref(link)
   if (!href) return undefined
-  if (href.startsWith('http://') || href.startsWith('https://') || href.startsWith('mailto:')) {
-    return href
-  }
+  if (isExternalHref(href)) return href
   return localePath(href)
 }
 </script>
