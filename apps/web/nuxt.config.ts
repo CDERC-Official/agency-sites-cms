@@ -19,7 +19,7 @@ export default defineNuxtConfig({
     },
   },
   vite: {
-    // @tailwindcss/vite ships Vite 8 plugin types; Nuxt still types plugins as Vite 7.
+    // @tailwindcss/vite resolves against Vite 8; Nuxt's typed config still peers Vite 7.
     plugins: [tailwindcss() as any],
   },
   modules: ['@nuxt/ui'],

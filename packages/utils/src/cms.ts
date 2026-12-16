@@ -1,7 +1,5 @@
-export type CmsLinkRelationTo = 'pages' | 'posts' | 'events' | 'team'
-
-export type CmsLinkReference = {
-  relationTo?: CmsLinkRelationTo | null
+export type CmsLinkReferenceFields = {
+  relationTo?: 'pages' | 'posts' | 'events' | 'team' | null
   value?:
     | {
         slug?: string | null
@@ -9,7 +7,9 @@ export type CmsLinkReference = {
     | string
     | number
     | null
-} | null
+}
+
+export type CmsLinkReference = CmsLinkReferenceFields | null
 
 export type CmsLinkFields = {
   type?: ('reference' | 'custom') | null
@@ -17,7 +17,10 @@ export type CmsLinkFields = {
   reference?: CmsLinkReference
 }
 
-const collectionHrefPrefix: Record<CmsLinkRelationTo, string> = {
+const collectionHrefPrefix: Record<
+  NonNullable<CmsLinkReferenceFields['relationTo']>,
+  string
+> = {
   pages: '',
   posts: '/posts',
   events: '/events',

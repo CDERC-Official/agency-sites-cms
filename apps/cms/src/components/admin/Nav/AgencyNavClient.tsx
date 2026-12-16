@@ -43,7 +43,10 @@ function resolveLabel(label: StaticLabel): string {
   return ''
 }
 
-function collectionPath(slug: string, globalDocIDs?: GlobalTenantDocIDs): string {
+function collectionPath(
+  slug: string,
+  globalDocIDs?: GlobalTenantDocIDs,
+): `/${string}` {
   if (!globalSlugSet.has(slug)) {
     return `/collections/${slug}`
   }
@@ -86,7 +89,7 @@ export function AgencyNavClient({
       {groups.map(({ entities, label }, key) => (
         <NavGroup isOpen={navPreferences?.groups?.[label]?.open} key={key} label={label}>
           {entities.map(({ slug, type, label: entityLabel }, i) => {
-            const path =
+            const path: `/${string}` =
               type === EntityType.collection
                 ? collectionPath(slug, globalDocIDs)
                 : `/globals/${slug}`
@@ -98,7 +101,7 @@ export function AgencyNavClient({
               type === EntityType.collection ? `nav-${slug}` : `nav-global-${slug}`
             const collectionRoot = formatAdminURL({
               adminRoute,
-              path: `/collections/${slug}`,
+              path: `/collections/${slug}` as `/${string}`,
             })
             const isActive = globalSlugSet.has(slug)
               ? pathname === href ||
