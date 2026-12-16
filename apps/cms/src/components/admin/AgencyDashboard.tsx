@@ -1,6 +1,6 @@
 import { headers as getHeaders } from 'next/headers'
 import React from 'react'
-import type { ServerProps } from 'payload'
+import type { PaginatedDocs, ServerProps } from 'payload'
 
 import type { Page, Post, User } from '@/payload-types'
 
@@ -41,9 +41,16 @@ function mapRecentDocs(
 }
 
 const emptyFindResult = {
-  docs: [] as Array<Pick<Page | Post, 'id' | 'title' | '_status' | 'updatedAt'>>,
+  docs: [],
+  hasNextPage: false,
+  hasPrevPage: false,
+  limit: 0,
+  nextPage: null,
+  pagingCounter: 0,
+  prevPage: null,
   totalDocs: 0,
-}
+  totalPages: 0,
+} as PaginatedDocs
 
 async function safeFind<T>(
   operation: () => Promise<T>,
