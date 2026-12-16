@@ -48,7 +48,6 @@ export async function getGlobalTenantDocIDs({
           limit: 1,
           overrideAccess: false,
           pagination: false,
-          select: { id: true },
           user,
           where: tenantID
             ? {

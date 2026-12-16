@@ -25,7 +25,10 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data }) => {
   }, [pathname])
 
   useEffect(() => {
-    if (headerTheme && headerTheme !== theme) setTheme(headerTheme)
+    if (headerTheme && headerTheme !== theme) {
+      // Defer to avoid synchronous setState-in-effect cascading renders.
+      queueMicrotask(() => setTheme(headerTheme))
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [headerTheme])
 
