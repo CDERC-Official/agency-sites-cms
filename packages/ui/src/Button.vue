@@ -24,7 +24,7 @@ const classes = computed(() => {
   const variants: Record<string, string> = {
     default: 'bg-brand-ink text-white hover:bg-brand-accent',
     primary: 'bg-brand-ink text-white hover:bg-brand-accent',
-    secondary: 'border border-brand-ink/20 bg-transparent text-brand-ink hover:border-brand-accent hover:text-brand-accent',
+    secondary: 'bg-brand-secondary text-white hover:brightness-95',
     outline: 'border border-brand-ink/20 bg-transparent text-brand-ink hover:border-brand-accent hover:text-brand-accent',
     ghost: 'bg-transparent text-brand-ink hover:bg-brand-ink/5',
     link: 'min-h-0 bg-transparent px-0 text-brand-accent underline-offset-4 hover:underline',
