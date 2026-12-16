@@ -3,5 +3,12 @@
     "version":"1.0.0",
     "private":true,
     "type":"module",
-    "exports":{"./admin-tokens.css":"./src/admin-tokens.css",".":"./src/index.ts","./tokens.css":"./src/tokens.css"}
+    "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css",
+    "./admin-tokens.css": "./src/admin-tokens.css",
+    "./fonts": "./src/fonts.ts",
+    "./theme": "./src/theme.ts"
+  }
 }
+

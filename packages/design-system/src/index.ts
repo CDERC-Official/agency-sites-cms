@@ -1,10 +1,11 @@
 export const brandTokens = {
   accent: '#c2410c',
   ink: '#172033',
+  secondary: '#28b8dc',
   muted: '#586174',
   paper: '#f8f7f4',
   surface: '#ffffff',
-  line: 'color-mix(in oklab, #172033 12%, transparent)',
+  line: 'color-mix(in oklab, var(--color-brand-ink, #172033) 12%, transparent)',
 } as const
 
 export const radiusTokens = {
@@ -18,6 +19,24 @@ export const fontTokens = {
   sans: "'Source Sans 3', ui-sans-serif, system-ui, sans-serif",
   display: "'Syne', 'Source Sans 3', ui-sans-serif, system-ui, sans-serif",
 } as const
+
+export {
+  CURATED_FONTS,
+  CURATED_FONT_OPTIONS,
+  CURATED_FONT_VALUES,
+  DEFAULT_BODY_FONT,
+  DEFAULT_HEADING_FONT,
+  isCuratedFont,
+  resolveCuratedFont,
+} from './fonts'
+export type { CuratedFontValue } from './fonts'
+
+export {
+  buildTenantThemeCss,
+  googleFontsHref,
+  isHexColor,
+} from './theme'
+export type { TenantDesignTokens, TenantThemeCss } from './theme'
 
 export const adminTokens = {
   primary: '#215073',
