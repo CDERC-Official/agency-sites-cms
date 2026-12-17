@@ -230,6 +230,9 @@ export const seed = async ({
   await payload.update({
     id: post1Doc.id,
     collection: 'posts',
+    context: {
+      disableRevalidate: true,
+    },
     data: {
       relatedPosts: [post2Doc.id, post3Doc.id],
     },
@@ -237,6 +240,9 @@ export const seed = async ({
   await payload.update({
     id: post2Doc.id,
     collection: 'posts',
+    context: {
+      disableRevalidate: true,
+    },
     data: {
       relatedPosts: [post1Doc.id, post3Doc.id],
     },
@@ -244,6 +250,9 @@ export const seed = async ({
   await payload.update({
     id: post3Doc.id,
     collection: 'posts',
+    context: {
+      disableRevalidate: true,
+    },
     data: {
       relatedPosts: [post1Doc.id, post2Doc.id],
     },
@@ -292,6 +301,9 @@ export const seed = async ({
     payload.create({
       collection: 'pages',
       depth: 0,
+      context: {
+        disableRevalidate: true,
+      },
       data: {
         ...home({ heroImage: imageHomeDoc, metaImage: image2Doc }),
         tenant: tenant.id,
@@ -300,6 +312,9 @@ export const seed = async ({
     payload.create({
       collection: 'pages',
       depth: 0,
+      context: {
+        disableRevalidate: true,
+      },
       data: {
         ...contactPageData({ contactForm: contactForm }),
         tenant: tenant.id,
@@ -312,6 +327,9 @@ export const seed = async ({
   await Promise.all([
     payload.create({
       collection: 'header',
+      context: {
+        disableRevalidate: true,
+      },
       data: {
         tenant: tenant.id,
         navItems: [
@@ -344,6 +362,9 @@ export const seed = async ({
     }),
     payload.create({
       collection: 'footer',
+      context: {
+        disableRevalidate: true,
+      },
       data: {
         tenant: tenant.id,
         navItems: [
@@ -375,6 +396,9 @@ export const seed = async ({
     }),
     payload.create({
       collection: 'site-settings',
+      context: {
+        disableRevalidate: true,
+      },
       data: {
         tenant: tenant.id,
         businessName: 'Payload',
@@ -389,6 +413,7 @@ export const seed = async ({
         design: {
           brandColor: '#172033',
           accentColor: '#c2410c',
+          secondaryColor: '#28b8dc',
           headingFont: 'Syne',
           bodyFont: 'Source Sans 3',
         },
@@ -410,6 +435,174 @@ export const seed = async ({
             },
           ],
           sameAs: [{ url: 'https://payloadcms.com' }],
+        },
+      },
+    }),
+  ])
+
+  // Second tenant: identical block layout, contrasting design tokens (M6 theming check).
+  payload.logger.info(`— Seeding contrast tenant (acme)...`)
+
+  const tenantAcme = await payload.create({
+    collection: 'tenants',
+    data: {
+      name: 'Acme Tenant',
+      slug: 'acme',
+      domain: 'acme.localhost',
+      allowPublicRead: true,
+      enabledCollections: ['events'],
+      enabledLocales: ['fr', 'de'],
+      defaultLocale: 'fr',
+      showLanguageSwitcher: true,
+    },
+  })
+
+  await payload.update({
+    collection: 'users',
+    id: demoAuthor.id,
+    data: {
+      tenants: [
+        {
+          tenant: tenant.id,
+          roles: ['tenant-admin'],
+        },
+        {
+          tenant: tenantAcme.id,
+          roles: ['tenant-admin'],
+        },
+      ],
+    },
+  })
+
+  const [acmeHeroDoc, acmeMetaDoc] = await Promise.all([
+    payload.create({
+      collection: 'media',
+      data: {
+        ...imageHero1,
+        tenant: tenantAcme.id,
+      },
+      file: hero1Buffer,
+    }),
+    payload.create({
+      collection: 'media',
+      data: {
+        ...image2,
+        tenant: tenantAcme.id,
+      },
+      file: image2Buffer,
+    }),
+  ])
+
+  const acmeContactForm = await payload.create({
+    collection: 'forms',
+    depth: 0,
+    data: {
+      ...contactFormData,
+      tenant: tenantAcme.id,
+    },
+  })
+
+  const [, acmeContactPage] = await Promise.all([
+    payload.create({
+      collection: 'pages',
+      depth: 0,
+      context: {
+        disableRevalidate: true,
+      },
+      data: {
+        ...home({ heroImage: acmeHeroDoc, metaImage: acmeMetaDoc }),
+        tenant: tenantAcme.id,
+      },
+    }),
+    payload.create({
+      collection: 'pages',
+      depth: 0,
+      context: {
+        disableRevalidate: true,
+      },
+      data: {
+        ...contactPageData({ contactForm: acmeContactForm }),
+        tenant: tenantAcme.id,
+      },
+    }),
+  ])
+
+  await Promise.all([
+    payload.create({
+      collection: 'header',
+      context: {
+        disableRevalidate: true,
+      },
+      data: {
+        tenant: tenantAcme.id,
+        navItems: [
+          {
+            link: {
+              type: 'custom',
+              label: 'Posts',
+              url: '/posts',
+            },
+          },
+          {
+            link: {
+              type: 'custom',
+              label: 'Events',
+              url: '/events',
+            },
+          },
+          {
+            link: {
+              type: 'reference',
+              label: 'Contact',
+              reference: {
+                relationTo: 'pages',
+                value: acmeContactPage.id,
+              },
+            },
+          },
+        ],
+      },
+    }),
+    payload.create({
+      collection: 'footer',
+      context: {
+        disableRevalidate: true,
+      },
+      data: {
+        tenant: tenantAcme.id,
+        navItems: [
+          {
+            link: {
+              type: 'custom',
+              label: 'Admin',
+              url: '/admin',
+            },
+          },
+        ],
+      },
+    }),
+    payload.create({
+      collection: 'site-settings',
+      context: {
+        disableRevalidate: true,
+      },
+      data: {
+        tenant: tenantAcme.id,
+        businessName: 'Acme Studio',
+        tagline: 'Contrasting brand tokens, identical blocks',
+        logo: acmeHeroDoc.id,
+        contact: {
+          email: 'hello@acme.example',
+          phone: '+1 (555) 111-2222',
+          address: '1 Acme Way\nMetro, CA 94105',
+          website: 'https://acme.example',
+        },
+        design: {
+          brandColor: '#0f3d2e',
+          accentColor: '#d97706',
+          secondaryColor: '#7c3aed',
+          headingFont: 'Fraunces',
+          bodyFont: 'DM Sans',
         },
       },
     }),

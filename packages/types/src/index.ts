@@ -416,10 +416,15 @@ export interface CmsSiteSettings {
     locations?: CmsContactLocation[] | null
   } | null
   design?: {
+    /** Primary brand / ink color (--color-brand-ink). */
     brandColor?: string | null
+    /** Accent / CTA color (--color-brand-accent). */
     accentColor?: string | null
+    /** Secondary brand color (--color-brand-secondary). */
     secondaryColor?: string | null
+    /** Curated heading / display font family name. */
     headingFont?: string | null
+    /** Curated body / UI font family name. */
     bodyFont?: string | null
   } | null
   localBusiness?: {

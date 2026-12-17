@@ -1115,25 +1115,51 @@ export interface SiteSetting {
   };
   design?: {
     /**
-     * Primary brand / ink color.
+     * Primary brand / ink color. Injected as --color-brand-ink on the frontend.
      */
     brandColor?: string | null;
     /**
-     * Used for CTAs and highlights.
+     * CTAs, links, and highlights (--color-brand-accent).
      */
     accentColor?: string | null;
     /**
-     * Optional secondary brand color.
+     * Secondary brand color (--color-brand-secondary).
      */
     secondaryColor?: string | null;
     /**
-     * Display / heading font family name.
+     * Display / heading font from the curated list.
      */
-    headingFont?: string | null;
+    headingFont?:
+      | (
+          | 'Syne'
+          | 'Source Sans 3'
+          | 'DM Sans'
+          | 'Space Grotesk'
+          | 'Outfit'
+          | 'Fraunces'
+          | 'IBM Plex Sans'
+          | 'Libre Baskerville'
+          | 'Newsreader'
+          | 'Manrope'
+        )
+      | null;
     /**
-     * Body / UI font family name.
+     * Body / UI font from the curated list.
      */
-    bodyFont?: string | null;
+    bodyFont?:
+      | (
+          | 'Syne'
+          | 'Source Sans 3'
+          | 'DM Sans'
+          | 'Space Grotesk'
+          | 'Outfit'
+          | 'Fraunces'
+          | 'IBM Plex Sans'
+          | 'Libre Baskerville'
+          | 'Newsreader'
+          | 'Manrope'
+        )
+      | null;
   };
   localBusiness?: {
     /**
